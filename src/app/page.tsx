@@ -1,54 +1,44 @@
+"use client";
+
 import Image from "next/image";
 import styles from "./page.module.css";
+import { useReforge } from "@/app/types/reforge-client";
 
 export default function Home() {
+  const reforge = useReforge();
+
   return (
     <div className={styles.page}>
       <main className={styles.main}>
         <Image
           className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
+          src="/launch-logo.svg"
+          alt="Reforge Launch Logo"
           width={180}
           height={38}
           priority
         />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+        <div
+          style={{
+            maxWidth: 400,
+            display: "flex",
+            flexDirection: "column",
+            gap: "1rem",
+          }}
+        >
+          <div style={{ display: "flex", flexDirection: "row", gap: "1rem" }}>
+            <div>sample.boolean.flag:</div>
+            <div>{JSON.stringify(reforge.sampleBooleanFlag, null, 2)}</div>
+          </div>
+          <div style={{ display: "flex", flexDirection: "row", gap: "1rem" }}>
+            <div>sample.json.config:</div>
+            <div>{JSON.stringify(reforge.sampleJsonConfig, null, 2)}</div>
+          </div>
         </div>
       </main>
       <footer className={styles.footer}>
         <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+          href="https://docs.reforge.com"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -59,24 +49,10 @@ export default function Home() {
             width={16}
             height={16}
           />
-          Learn
+          Documentation
         </a>
         <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+          href="https://app.launch.reforge.com/users/sign_up"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -87,7 +63,7 @@ export default function Home() {
             width={16}
             height={16}
           />
-          Go to nextjs.org →
+          Sign Up
         </a>
       </footer>
     </div>
